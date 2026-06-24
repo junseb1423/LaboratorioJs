@@ -1,3 +1,4 @@
+/*
 alert("¡Bienvenido al laboratorio de JavaScript!");
 var usuario = prompt("¿Cuál es tu nombre?");
 var edad = parseInt(prompt("¿Cuántos años tienes?"));
@@ -47,4 +48,80 @@ console.log("Iniciando bucle de iteraciones:");
 for (let i = 0; i < 10; i++) {
     console.log(`Iteración número: ${i}`);
 }
-    
+
+var mivariable = 5;
+var mifuncion = function(){
+    mivariable = mivariable * 2;
+}; 
+for(var f = 0; f < 10; f++){
+    mifuncion();
+    alert("El valor de mivariable es " + mivariable);
+}
+
+===================
+// CLASE 2
+===================
+
+function saludo(){
+    alert("¡Hola, mundo desde una función!");
+}
+saludo();
+
+var x = 5;
+function doblar(){
+    x = x * 2;
+}
+for(var i = 0; i < 10; i++){
+    doblar();
+    console.log("El valor de x es " + x);
+}
+alert("X = " + x);
+
+var y = parseInt(prompt("Ingresa un número para doblar:"));
+var cuadrado = function(){
+    return y * y;
+}
+var resultado = cuadrado();
+alert("El cuadrado de " + y + " es " + resultado);
+
+var z = parseInt(prompt("Ingresa un número para triplicar:"));
+var triplicar = num => num * 3;
+
+var resultado = triplicar(z);
+alert("El triple de " + z + " es " + resultado);
+
+var fn1= () => {
+    alert("¡Hola desde la función flecha fn1!");
+}
+var fn2= () => {
+    alert("¡Hola desde la función flecha fn2!");
+}
+var ejecutarFunciones = (fnc1, fnp2, num) => {
+    if (num % 2 === 0) {
+        fnc1();
+    } else {
+        fn2();
+    }
+}
+
+var num = parseInt(prompt("Ingresa un número para decidir qué función ejecutar:"));
+ejecutarFunciones(fn1, fn2, num);
+*/
+
+var mostrarMensaje = (msje) => {
+    alert(msje);
+}
+
+var mostrarMensaje2 = (msje) => {
+    console.log(msje);
+}
+var ejecutarFunciones = (fn, num) => {
+    if (num % 2 === 0) {
+        fn(`El número ${num} es par.`);
+    }else {
+        fn(`El número ${num} es impar.`);
+    }
+}
+var num = parseInt(prompt("Ingresa un número para decidir qué mensaje mostrar:"));
+ejecutarFunciones(mostrarMensaje2, num);
+
