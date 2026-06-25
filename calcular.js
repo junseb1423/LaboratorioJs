@@ -11,16 +11,27 @@ var calcularComision = function(venta) {
     return venta * 0.05;
 }
 
-var calcularTotal = (venta, comision) => {
-    return venta + comision;
-}
+var calcularTotal = (venta, comision) => venta + comision;
+    
 
-var mostrarResultado = (vendedor, venta, comision, total) => {
+
+var mostrarResultado = (vendedor, venta, comision, total) => { 
+    var mensaje = `Vendedor: ${vendedor}
+    Venta: $${venta.toFixed(2)}
+    Comisión: $${comision.toFixed(2)}
+    Total recibido: $${total.toFixed(2)}`;
+    alert(mensaje);   
+}
+var mostrarResultado2 = (vendedor, venta, comision, total) => {
     var mensaje = `Vendedor: ${vendedor}\nVenta: $${venta.toFixed(2)}\nComisión: $${comision.toFixed(2)}\nTotal recibido: $${total.toFixed(2)}`;
-    alert(mensaje);
     console.log(mensaje);
 }
 
-var comision = calcularComision(montoVenta);
-var total = calcularTotal(montoVenta, comision);
-mostrarResultado(nombreVendedor, montoVenta, comision, total);
+var procesarVentaConCallback = (vendedor, venta, lol) => {
+    var comisionCalculada = calcularComision(venta);
+    var totalCalculado = calcularTotal(venta, comisionCalculada);
+    
+    lol(vendedor, venta, comisionCalculada, totalCalculado);
+}
+
+procesarVentaConCallback(nombreVendedor, montoVenta, mostrarResultado);

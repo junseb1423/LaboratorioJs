@@ -108,6 +108,12 @@ var num = parseInt(prompt("Ingresa un número para decidir qué función ejecuta
 ejecutarFunciones(fn1, fn2, num);
 */
 
+/*
+
+
+====================
+// CLASE 3 callback
+====================
 var mostrarMensaje = (msje) => {
     alert(msje);
 }
@@ -124,4 +130,27 @@ var ejecutarFunciones = (fn, num) => {
 }
 var num = parseInt(prompt("Ingresa un número para decidir qué mensaje mostrar:"));
 ejecutarFunciones(mostrarMensaje2, num);
+*/
 
+
+var arreglonumerico = [1, 2, 3, 4, 5];
+console.log(arreglonumerico);
+
+var arregloCadenas = ["Hola", "Mundo", "JavaScript"];
+console.log(arregloCadenas);
+
+var arregloMixto = [1, "Hola", true, 3.14];
+console.log(arregloMixto);
+
+console.log("El primer elemento del arreglo es: " + arregloMixto[0]); 
+
+arregloMixto[0] = "Adiós";
+console.log("El primer elemento del arreglo después de la modificación es: " + arregloMixto[0]);
+
+for(var i = 0; i < arregloMixto.length; i++){
+    console.log(`Elemento [${i}]: ` + `${arregloMixto[i]}`);
+}
+
+arregloMixto.forEach((elemento)=>{
+    console.log(`${elemento}`);
+})
