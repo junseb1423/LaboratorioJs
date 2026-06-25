@@ -133,7 +133,7 @@ ejecutarFunciones(mostrarMensaje2, num);
 */
 
 
-var arreglonumerico = [1, 2, 3, 4, 5];
+var arreglonumerico = [100, 200, 300, 400, 500];
 console.log(arreglonumerico);
 
 var arregloCadenas = ["Hola", "Mundo", "JavaScript"];
@@ -151,6 +151,49 @@ for(var i = 0; i < arregloMixto.length; i++){
     console.log(`Elemento [${i}]: ` + `${arregloMixto[i]}`);
 }
 
-arregloMixto.forEach((elemento)=>{
-    console.log(`${elemento}`);
-})
+//.forEach()
+arregloMixto.forEach(elemento=>{ console.log(`${elemento}`); });
+
+//.map()
+var cuadrados = arreglonumerico.map(elem => elem * elem );
+console.log(cuadrados);
+
+var arrgloCadenasNuevo = arregloCadenas.map(elem => elem.length);
+console.log(arrgloCadenasNuevo);
+
+//.filter()
+var numerosPares = arreglonumerico.filter(elem => elem > 200);
+console.log(numerosPares);
+
+var arreglomixtoNuevo = arregloMixto.filter(elem => typeof elem === "string").map(elem => elem.length);
+console.log(arreglomixtoNuevo);
+
+//.find()
+var primerNumeroMayorQue300 = arreglonumerico.find(elem => elem > 300);
+console.log("El primer número mayor que 300 es: " , primerNumeroMayorQue300);
+
+//reduce()
+var sumaTotal = arreglonumerico.reduce((acumulador, elem) => acumulador + elem, 0);
+console.log("La suma total de los elementos del arreglo es: " , sumaTotal);
+
+//some()
+var hayNumeroMayorQue400 = arreglonumerico.some(elem => elem > 400);
+console.log("¿Hay algún número mayor que 400? " , hayNumeroMayorQue400);
+
+//<<<<<<<<OBJETOS>>>>>>>>//
+
+var persona = {
+    nombre: "Juan",
+    edad: 20,
+    profesion: "Desarrollador",
+    saludar: function(){
+        console.log(`Hola, soy ${this.nombre} y trabajo como ${this.profesion}.`);
+    },
+    mostrarEdad: function() {
+        console.log(`Tengo ${this.edad} años.`);
+    }
+};
+console.log("persona", persona);
+console.log("Nombre de la persona: " , persona.nombre);
+persona.saludar();
+persona.mostrarEdad();
